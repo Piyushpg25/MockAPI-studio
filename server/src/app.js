@@ -4,6 +4,8 @@ import cors from "cors";
 import morgan from "morgan";
 
 import healthRoutes from "./routes/health.routes.js";
+import userRoutes from "./routes/user.routes.js";
+import { errorHandler } from "./middleware/error.middleware.js";
 
 const app = express();
 
@@ -30,5 +32,9 @@ app.get("/", (req, res) => {
 
 // API routes
 app.use("/api/health", healthRoutes);
+app.use("/api/users", userRoutes);
+
+// Error handler must be last
+app.use(errorHandler);
 
 export default app;
