@@ -1,14 +1,18 @@
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import api from "../services/api";
 
 export function AuthCallback() {
   const navigate = useNavigate();
+  const hasStarted = useRef(false);
   const [message, setMessage] = useState("Completing your sign in...");
 
   useEffect(() => {
-    let isMounted = true;
+    // Prevent duplicate refresh requests in React Strict Mode.
+    if (hasStarted.current) return;
+
+    hasStarted.current = true;
 
     const completeLogin = async () => {
       try {
@@ -20,44 +24,30 @@ export function AuthCallback() {
           throw new Error("Access token was not received");
         }
 
-        // Store the short-lived access token for authenticated requests.
         localStorage.setItem("accessToken", accessToken);
 
-        if (isMounted) {
-          setMessage("Login successful. Redirecting...");
-          navigate("/", { replace: true });
-        }
+        setMessage("Login successful. Redirecting...");
+        navigate("/", { replace: true });
       } catch (error) {
         console.error("Authentication callback failed:", error);
 
-        if (isMounted) {
-          setMessage("Google sign-in failed. Please try again.");
-          setTimeout(() => {
-            navigate("/", { replace: true });
-          }, 2000);
-        }
+        setMessage("Sign-in failed. Please try again.");
+
+        setTimeout(() => {
+          navigate("/", { replace: true });
+        }, 2000);
       }
     };
 
     completeLogin();
-
-    return () => {
-      isMounted = false;
-    };
   }, [navigate]);
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-slate-950 px-4">
-      <div className="w-full max-w-md rounded-xl border border-slate-800 bg-slate-900 p-8 text-center shadow-xl">
-        <div className="mx-auto mb-5 h-10 w-10 animate-spin rounded-full border-4 border-slate-700 border-t-blue-500" />
+    <main className="flex min-h-screen items-center justify-center bg-slate-950 px-6">
+      <div className="text-center">
+        <div className="mx-auto mb-4 h-10 w-10 animate-spin rounded-full border-4 border-blue-500 border-t-transparent" />
 
-        <h1 className="text-xl font-semibold text-white">
-          Authentication
-        </h1>
-
-        <p className="mt-3 text-sm text-slate-400">
-          {message}
-        </p>
+        <p className="text-slate-300">{message}</p>
       </div>
     </main>
   );
