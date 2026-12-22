@@ -1,0 +1,56 @@
+
+:root {
+  /* Brand surfaces */
+  --color-obsidian: #111412;
+  --color-graphite: #1C211E;
+  --color-ivory: #F4F2EB;
+  --color-paper: #FFFFFF;
+
+  /* Brand accents */
+  --color-acid: #C7F36B;
+  --color-stone: #777F78;
+  --color-mist: #E5E7DF;
+  --color-copper: #C77E4D;
+
+  /* Semantic colors */
+  --color-success: #25845A;
+  --color-warning: #B7791F;
+  --color-error: #C44545;
+  --color-info: #3978B8;
+
+  /* Typography */
+  --font-display: "Instrument Sans", sans-serif;
+  --font-body: "DM Sans", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+
+  /* Layout */
+  --sidebar-width: 248px;
+  --sidebar-collapsed-width: 76px;
+  --header-height: 68px;
+  --workspace-padding: 32px;
+
+  /* Borders and shadows */
+  --border-default: var(--color-mist);
+  --shadow-card: 0 2px 12px rgb(17 20 18 / 4%);
+}
+
+/* Tailwind CSS 4 custom utilities */
+@theme inline {
+  --color-obsidian: var(--color-obsidian);
+  --color-graphite: var(--color-graphite);
+  --color-ivory: var(--color-ivory);
+  --color-paper: var(--color-paper);
+  --color-acid: var(--color-acid);
+  --color-stone: var(--color-stone);
+  --color-mist: var(--color-mist);
+  --color-copper: var(--color-copper);
+
+  --color-success: var(--color-success);
+  --color-warning: var(--color-warning);
+  --color-error: var(--color-error);
+  --color-info: var(--color-info);
+
+  --font-display: var(--font-display);
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-mono);
+}
