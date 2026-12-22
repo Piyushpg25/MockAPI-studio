@@ -1,9 +1,11 @@
-
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useDispatch } from "react-redux";
 import api from "../services/api";
+import { setCredentials } from "../store/authSlice";
 
 export function AuthCallback() {
+  const dispatch = useDispatch();
   const navigate = useNavigate();
   const hasStarted = useRef(false);
   const [message, setMessage] = useState("Completing your sign in...");
@@ -16,15 +18,40 @@ export function AuthCallback() {
 
     const completeLogin = async () => {
       try {
-        const response = await api.post("/api/auth/refresh");
+        // Step 1: Get a new access token using the refresh cookie
+        const refreshResponse = await api.post("/api/auth/refresh");
 
-        const accessToken = response.data?.data?.accessToken;
+        const accessToken = refreshResponse.data?.data?.accessToken;
 
         if (!accessToken) {
           throw new Error("Access token was not received");
         }
 
-        localStorage.setItem("accessToken", accessToken);
+        // Step 2: Fetch the Logged-in user's details
+        const userResponse = await api.get("/api/auth/me", {
+          headers: {
+            Authorization: `Bearer ${accessToken}`,
+          },
+        });
+
+        const user = userResponse.data?.data?.user;
+
+        if (!user) {
+          throw new Error("User details were not received");
+        }
+
+        // Step 3: Save user and access token in Redux.
+        dispatch(
+          setCredentials({
+            user,
+            accessToken,
+          }),
+        );
+
+        // console.log("Redux authentication saved:", {
+        //   user,
+        //   isAuthenticated: true,
+        // });
 
         setMessage("Login successful. Redirecting...");
         navigate("/", { replace: true });

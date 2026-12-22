@@ -1,9 +1,18 @@
 
+import { useState } from "react";
 import { Link } from "react-router-dom";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
+import { clearAuth } from "../store/authSlice";
+import api from "../services/api";
 
 export const Home = () => {
+  const dispatch = useDispatch();
+
   const appName = useSelector((state) => state.app.appName);
+  const { user, isAuthenticated } = useSelector((state) => state.auth);
+
+  const [isLoggingOut, setIsLoggingOut] = useState(false);
+  const [logoutError, setLogoutError] = useState("");
 
   const handleGoogleLogin = () => {
     window.location.href = `${
@@ -15,6 +24,24 @@ export const Home = () => {
     window.location.href = `${
       import.meta.env.VITE_API_BASE_URL
     }/api/auth/github`;
+  };
+
+  const handleLogout = async () => {
+    try {
+      setIsLoggingOut(true);
+      setLogoutError("");
+
+      await api.post("/api/auth/logout");
+
+      dispatch(clearAuth());
+    } catch (error) {
+      console.error("Logout failed:", error);
+      setLogoutError(
+        error.response?.data?.message || "Unable to logout. Please try again."
+      );
+    } finally {
+      setIsLoggingOut(false);
+    }
   };
 
   return (
@@ -32,23 +59,53 @@ export const Home = () => {
           Create, configure, test and share custom mock REST APIs.
         </p>
 
-        <div className="mt-8 flex flex-col gap-3">
-          <button
-            onClick={handleGoogleLogin}
-            className="flex w-full items-center justify-center gap-3 rounded-lg bg-white px-6 py-3 font-medium text-slate-900 transition hover:bg-slate-200"
-          >
-            <span className="text-lg font-bold text-blue-600">G</span>
-            Continue with Google
-          </button>
+        {isAuthenticated && user ? (
+          <div className="mt-8 rounded-xl border border-slate-700 bg-slate-900 p-6">
+            <h2 className="text-xl font-semibold text-white">
+              Welcome, {user.name}!
+            </h2>
 
-          <button
-            onClick={handleGitHubLogin}
-            className="flex w-full items-center justify-center gap-3 rounded-lg border border-slate-700 bg-slate-900 px-6 py-3 font-medium text-white transition hover:bg-slate-800"
-          >
-            <span className="text-lg">GitHub</span>
-            Continue with GitHub
-          </button>
-        </div>
+            <p className="mt-2 text-sm text-slate-400">
+              {user.email}
+            </p>
+
+            <p className="mt-4 text-sm text-green-400">
+              You are successfully logged in.
+            </p>
+
+            {logoutError && (
+              <p className="mt-4 text-sm text-red-400">
+                {logoutError}
+              </p>
+            )}
+
+            <button
+              onClick={handleLogout}
+              disabled={isLoggingOut}
+              className="mt-6 w-full rounded-lg bg-red-600 px-6 py-3 font-medium text-white transition hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              {isLoggingOut ? "Logging out..." : "Logout"}
+            </button>
+          </div>
+        ) : (
+          <div className="mt-8 flex flex-col gap-3">
+            <button
+              onClick={handleGoogleLogin}
+              className="flex w-full items-center justify-center gap-3 rounded-lg bg-white px-6 py-3 font-medium text-slate-900 transition hover:bg-slate-200"
+            >
+              <span className="text-lg font-bold text-blue-600">G</span>
+              Continue with Google
+            </button>
+
+            <button
+              onClick={handleGitHubLogin}
+              className="flex w-full items-center justify-center gap-3 rounded-lg border border-slate-700 bg-slate-900 px-6 py-3 font-medium text-white transition hover:bg-slate-800"
+            >
+              <span className="text-lg">GitHub</span>
+              Continue with GitHub
+            </button>
+          </div>
+        )}
 
         <Link
           to="/health"
