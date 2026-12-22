@@ -4,10 +4,13 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { Home } from "./pages/Home";
 import { HealthCheck } from "./pages/HealthCheck";
 import { AuthCallback } from "./pages/AuthCallback";
+import { AuthInitializer } from "./components/AuthInitializer";
 
 function App() {
   return (
     <BrowserRouter>
+      <AuthInitializer />
+
       <Routes>
         <Route path="/" element={<Home />} />
 
