@@ -4,6 +4,7 @@ import {
   login,
   refresh,
   logout,
+  getMe,
 } from "../controllers/auth.controller.js";
 
 import {
@@ -16,6 +17,7 @@ import {
   githubCallback,
 } from "../controllers/github.controller.js";
 
+import { authenticate } from "../middleware/auth.middleware.js";
 import { validate } from "../middleware/validate.js";
 import { loginSchema } from "../validators/auth.validator.js";
 
@@ -25,6 +27,7 @@ const router = Router();
 router.post("/login", validate(loginSchema), login);
 router.post("/refresh", refresh);
 router.post("/logout", logout);
+router.get("/me", authenticate, getMe);
 
 // Google OAuth authentication
 router.get("/google", startGoogleLogin);

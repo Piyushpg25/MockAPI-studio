@@ -2,6 +2,7 @@ import {
   loginUser,
   refreshUserSession,
   logoutUser,
+  getCurrentUser,
 } from "../services/auth.service.js";
 
 const REFRESH_COOKIE_NAME = "mockapi_refresh";
@@ -61,5 +62,16 @@ export const logout = async (req, res) => {
   return res.status(200).json({
     success: true,
     message: "Logout successful",
+  });
+};
+
+export const getMe = async (req, res) => {
+  const user = await getCurrentUser(req.user.id);
+
+  return res.status(200).json({
+    success: true,
+    data: {
+      user,
+    },
   });
 };

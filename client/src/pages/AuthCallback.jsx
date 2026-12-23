@@ -54,7 +54,7 @@ export function AuthCallback() {
         // });
 
         setMessage("Login successful. Redirecting...");
-        navigate("/", { replace: true });
+        navigate("/dashboard", { replace: true });
       } catch (error) {
         console.error("Authentication callback failed:", error);
 

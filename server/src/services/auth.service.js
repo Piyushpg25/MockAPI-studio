@@ -145,3 +145,23 @@ export const logoutUser = async (refreshToken) => {
     },
   });
 };
+
+export const getCurrentUser = async (userId) => {
+  const user = await prisma.user.findUnique({
+    where: { id: userId },
+    select: {
+      id: true,
+      name: true,
+      email: true,
+      createdAt: true,
+    },
+  });
+
+  if (!user) {
+    const error = new Error("User account not found");
+    error.statusCode = 401;
+    throw error;
+  }
+
+  return user;
+};
