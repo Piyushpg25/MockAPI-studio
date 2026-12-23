@@ -6,6 +6,7 @@ import { HealthCheck } from "./pages/HealthCheck";
 import { AuthCallback } from "./pages/AuthCallback";
 import { AuthInitializer } from "./components/AuthInitializer";
 
+
 function App() {
   return (
     <BrowserRouter>
@@ -17,6 +18,8 @@ function App() {
         <Route path="/health" element={<HealthCheck />} />
 
         <Route path="/auth/callback" element={<AuthCallback />} />
+
+        
 
         <Route
           path="*"
