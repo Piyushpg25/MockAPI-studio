@@ -37,7 +37,10 @@ export const createEndpointSchema = z.object({
 });
 
 export const updateEndpointSchema = z
-  .object(endpointFields)
+  .object({
+    ...endpointFields,
+    isActive: z.boolean(),
+  })
   .partial()
   .refine(
     (data) => Object.keys(data).length > 0,
