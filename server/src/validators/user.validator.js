@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { Buffer } from "node:buffer";
 
 export const createUserSchema = z.object({
   name: z
@@ -17,5 +18,8 @@ export const createUserSchema = z.object({
   password: z
     .string()
     .min(8, "Password must contain at least 8 characters")
-    .max(15, "Password cannot exceed 15 characters"),
+    .refine(
+      (value) => Buffer.byteLength(value, "utf8") <= 72,
+      "Password cannot exceed 72 bytes",
+    ),
 });

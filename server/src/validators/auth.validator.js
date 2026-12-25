@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { Buffer } from "node:buffer";
 
 export const loginSchema = z.object({
   email: z
@@ -9,6 +10,9 @@ export const loginSchema = z.object({
 
   password: z
     .string()
-    .min(8, "Password is required with at least 8 characters")
-    .max(15, "Invalid password if it exists the 15 characters"),
+    .min(8, "Password must contain at least 8 characters")
+    .refine(
+      (value) => Buffer.byteLength(value, "utf8") <= 72,
+      "Password cannot exceed 72 bytes",
+    ),
 });

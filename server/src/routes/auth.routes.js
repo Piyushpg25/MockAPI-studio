@@ -18,7 +18,7 @@ import {
 } from "../controllers/github.controller.js";
 
 import { authenticate } from "../middleware/auth.middleware.js";
-import { validate } from "../middleware/validate.js";
+import { validate } from "../middleware/validate.middleware.js";
 import { loginSchema } from "../validators/auth.validator.js";
 
 const router = Router();

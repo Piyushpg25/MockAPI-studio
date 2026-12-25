@@ -26,7 +26,7 @@ export const loginUser = async ({ email, password }) => {
 
   //   Use a generic error to avoid revealing whether an email exists
   if (!user || !user.passwordHash) {
-    const error = new Error("Invalid email address");
+    const error = new Error("Invalid email or password");
     error.statusCode = 401;
     throw error;
   }

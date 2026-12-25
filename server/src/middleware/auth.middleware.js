@@ -4,28 +4,24 @@ export const authenticate = (req, res, next) => {
   try {
     const authHeader = req.headers.authorization;
 
-    // Check whether Authorization header exists
-    if (!authHeader || !authHeader.startsWith("Bearer")) {
+    if (!authHeader) {
       return res.status(401).json({
         success: false,
         message: "Authentication required. Please provide an access token.",
       });
     }
 
-    // Extract token from Bearer <token>
-    const token = authHeader.split(" ")[1];
+    const [scheme, token, ...extra] = authHeader.trim().split(/\s+/);
 
-    if (!token) {
+    if (scheme !== "Bearer" || !token || extra.length > 0) {
       return res.status(401).json({
         success: false,
-        message: "Access token is missing",
+        message: "Invalid authorization header",
       });
     }
 
-    // Verify JWT
     const decoded = verifyAccessToken(token);
 
-    // Attach authenticated user ID to request
     req.user = {
       id: decoded.sub,
     };
