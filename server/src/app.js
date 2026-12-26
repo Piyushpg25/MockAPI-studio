@@ -8,6 +8,7 @@ import userRoutes from "./routes/user.routes.js";
 import authRoutes from "./routes/auth.routes.js";
 import endpointRoutes from "./routes/endpoint.routes.js";
 import mockRoutes from "./routes/mock.routes.js";
+import requestLogRoutes from "./routes/request-log.routes.js";
 
 import { errorHandler } from "./middleware/error.middleware.js";
 import { authenticate } from "./middleware/auth.middleware.js";
@@ -53,6 +54,9 @@ app.use("/api/endpoints", endpointRoutes);
 
 // Public mock API routes
 app.use("/mock", mockRoutes);
+
+// Analytics routes
+app.use("/api/analytics", requestLogRoutes);
 
 // Error handler must be last
 app.use(errorHandler);
