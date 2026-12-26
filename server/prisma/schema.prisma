@@ -77,6 +77,12 @@ model Endpoint {
   statusCode   Int        @default(200)
   isActive     Boolean    @default(true)
 
+  responseDelayMs   Int   @default(0)
+  responseHeaders   Json  @default("{}")
+  errorRate         Int   @default(0)
+  errorStatusCode   Int   @default(500)
+  errorResponseBody Json?
+
   userId String
   user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
 

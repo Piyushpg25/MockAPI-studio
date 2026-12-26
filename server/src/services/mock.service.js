@@ -12,6 +12,13 @@ export const getMockEndpointBySlug = async (slug) => {
       responseBody: true,
       statusCode: true,
       isActive: true,
+
+      // Response simulation settings
+      responseDelayMs: true,
+      responseHeaders: true,
+      errorRate: true,
+      errorStatusCode: true,
+      errorResponseBody: true,
     },
   });
 };
